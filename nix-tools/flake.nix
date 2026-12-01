@@ -12,6 +12,7 @@
       packages.aarch64-darwin.default = pkgs.buildEnv {
         name = "global-tools";
         paths = with pkgs; [
+          age
           pi-coding-agent
           jujutsu
           llama-cpp
