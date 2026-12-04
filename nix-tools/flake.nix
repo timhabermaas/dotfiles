@@ -5,9 +5,9 @@
     # If this ever breaks due to helix using some feature from nixos-unstable, remove it
     inputs.nixpkgs.follows = "nixpkgs";
   };
-  inputs.nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
+  inputs.llama-cpp.url = "github:ggml-org/llama.cpp/v1.1.1";
 
-  outputs = { nixpkgs, helix, nixpkgs-unstable, ... }:
+  outputs = { nixpkgs, helix, llama-cpp, ... }:
     let pkgs = nixpkgs.legacyPackages.aarch64-darwin;
     in {
       packages.aarch64-darwin.default = pkgs.buildEnv {
@@ -16,7 +16,7 @@
           age
           pi-coding-agent
           jujutsu
-          nixpkgs-unstable.legacyPackages.aarch64-darwin.llama-cpp
+          llama-cpp.packages.aarch64-darwin.default
           devenv direnv
           jjui
           helix.packages.aarch64-darwin.default
